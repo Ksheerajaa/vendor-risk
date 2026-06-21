@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vendor Risk Audit Report</title>
+  <style>/* Print/standalone report theme — light, auditor-friendly, PDF-ready. */
+*{box-sizing:border-box}
+body.report{
+  font:13px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  color:#1a2230; background:#fff; max-width:1000px; margin:0 auto; padding:32px;
+}
+h1{font-size:24px; margin:0 0 4px}
+h2{font-size:18px; margin-top:26px; border-bottom:2px solid #e3e8ef; padding-bottom:5px}
+h3{font-size:14px; margin-top:18px}
+.report-meta,.muted{color:#5b6676}
+.sm{font-size:11px}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+code{background:#f1f4f8; padding:1px 5px; border-radius:4px; font-size:11px}
+a{color:#0a66c2; text-decoration:none}
+
+table.grid{width:100%; border-collapse:collapse; margin-top:10px; font-size:12px}
+.grid th,.grid td{padding:7px 10px; border:1px solid #e3e8ef; text-align:left; vertical-align:top}
+.grid thead th{background:#f5f7fa; color:#3a4456; font-weight:600}
+.grid tbody tr:nth-child(even){background:#fafbfc}
+.narrow,.summary-table{max-width:440px}
+
+.pill{display:inline-block; padding:2px 8px; border-radius:999px; color:#fff; font-weight:700; font-size:10px}
+.pill.sm{font-size:9px; padding:1px 6px}
+.vid{color:#7a8595; font-size:11px; margin-right:3px}
+
+pre.method{background:#f5f7fa; border:1px solid #e3e8ef; padding:12px; border-radius:6px;
+  overflow:auto; font-size:11px; line-height:1.55; white-space:pre-wrap}
+
+.report-actions{display:flex; gap:14px; margin-bottom:18px}
+.report-actions button{background:#0a66c2; border:0; color:#fff; font-weight:600; padding:8px 16px; border-radius:6px; cursor:pointer}
+
+@media print{
+  .no-print{display:none !important}
+  body.report{padding:0}
+  h2{page-break-after:avoid}
+  table{page-break-inside:auto}
+  tr{page-break-inside:avoid}
+}</style>
+</head>
+<body class="report standalone">
+
+  <div class="report-actions no-print">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    
+  </div>
+
+  <h1>Third-Party &amp; Vendor Risk — Audit Report</h1>
+  <p class="report-meta">Generated 2026-06-21 · risk computed as-of <strong>2026-04-20</strong> ·
+     400 vendors assessed</p>
+
+  <h2>1. Executive summary</h2>
+  <p>322 of 400 vendors (80.5%) carry at least one
+     risk flag. This is a <em>tiered</em> register: the high flag-rate reflects continuous monitoring,
+     not a binary pass/fail gate. Response should be prioritised by tier.</p>
+  <table class="grid summary-table">
+    <thead><tr><th>Tier</th><th>Count</th><th>% of portfolio</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">52</td>
+        <td class="num">13.0%</td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">122</td>
+        <td class="num">30.5%</td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">130</td>
+        <td class="num">32.5%</td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill" style="background:#9ccc65">LOW</span></td>
+        <td class="num">18</td>
+        <td class="num">4.5%</td>
+      </tr>
+    
+      <tr>
+        <td><span class="pill" style="background:#4cae74">NONE</span></td>
+        <td class="num">78</td>
+        <td class="num">19.5%</td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>2. Critical &amp; High vendors — immediate attention</h2>
+  <p class="muted">174 vendors. Ordered by tier, then composite score, then spend.</p>
+  <table class="grid">
+    <thead><tr><th>Vendor</th><th>Tier</th><th>Score</th><th>Finding</th><th>Recommended remediation</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><span class="vid">VND00132</span> Digital Ltd<br>
+            <span class="muted sm">SaaS Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">79.0</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00286</span> CloudSync Technologies<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">79.0</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00223</span> Analytics Pro Ltd<br>
+            <span class="muted sm">Data Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">77.8</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00107</span> Analytics Pro Innovations<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">77.3</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00159</span> Global Technologies<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">76.6</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00228</span> CloudSync Services<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">75.8</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00320</span> Global Solutions<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">75.4</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00006</span> Global Systems<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">73.8</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00110</span> TechFlow Ltd<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">73.6</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00260</span> Enterprise Services<br>
+            <span class="muted sm">Cloud Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">72.2</td>
+        <td>Vendor breached in last 12mo with Financial Data access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00111</span> Future Solutions<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">72.2</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00376</span> CloudSync Technologies<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">71.6</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00098</span> Global Ltd<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">68.0</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00303</span> Global Partners<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">67.6</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00377</span> Future Inc<br>
+            <span class="muted sm">SaaS Provider · All Systems</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">67.2</td>
+        <td>Vendor breached in last 12mo with All Systems access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00039</span> Global Inc<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">67.0</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00399</span> Analytics Pro Partners<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">66.3</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00001</span> CloudSync Innovations<br>
+            <span class="muted sm">Hardware Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">65.6</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00181</span> Global Group<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">64.2</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00216</span> DataVault Corp<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">63.8</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00175</span> Analytics Pro Inc<br>
+            <span class="muted sm">Contractor · Financial Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">63.1</td>
+        <td>Vendor breached in last 12mo with Financial Data access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00095</span> SecureNet Systems<br>
+            <span class="muted sm">Contractor · Public Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">63.0</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00358</span> SecureNet Group<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">62.0</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00248</span> Future Technologies<br>
+            <span class="muted sm">Contractor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">61.2</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00209</span> DataVault Innovations<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">60.5</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00383</span> Digital Solutions<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">59.8</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00010</span> DataVault Group<br>
+            <span class="muted sm">Cloud Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">59.4</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00200</span> SecureNet Technologies<br>
+            <span class="muted sm">Cloud Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">59.4</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00313</span> CloudSync Solutions<br>
+            <span class="muted sm">Hardware Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">58.8</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00127</span> CloudSync Innovations<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">58.4</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00014</span> Future Systems<br>
+            <span class="muted sm">Software Vendor · All Systems</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">58.0</td>
+        <td>Vendor breached in last 12mo with All Systems access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00197</span> CloudSync Inc<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">57.5</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00361</span> Digital Innovations<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">56.2</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00116</span> TechFlow Innovations<br>
+            <span class="muted sm">SaaS Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">54.2</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00207</span> Smart Systems<br>
+            <span class="muted sm">Consulting · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">53.2</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00056</span> Analytics Pro Solutions<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">53.0</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00311</span> Future Technologies<br>
+            <span class="muted sm">Consulting · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">51.8</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00316</span> CloudSync Solutions<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">51.5</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00267</span> Future Partners<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">51.4</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00096</span> Digital Technologies<br>
+            <span class="muted sm">Data Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">51.2</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00195</span> DataVault Inc<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">51.2</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00106</span> DataVault Ltd<br>
+            <span class="muted sm">Software Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">49.1</td>
+        <td>Vendor breached in last 12mo with Financial Data access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00211</span> Enterprise Innovations<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">49.1</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00308</span> TechFlow Corp<br>
+            <span class="muted sm">Hardware Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">46.4</td>
+        <td>Vendor breached in last 12mo with Financial Data access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00120</span> Smart Solutions<br>
+            <span class="muted sm">SaaS Provider · Public Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">45.4</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00138</span> Smart Inc<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">45.0</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00323</span> Future Innovations<br>
+            <span class="muted sm">MSP · All Systems</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">44.0</td>
+        <td>Vendor breached in last 12mo with All Systems access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00045</span> Digital Partners<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">43.1</td>
+        <td>Vendor breached in last 12mo with Customer PII access</td>
+        <td>Initiate breach-response protocol; review data exposure; consider access revocation.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00063</span> SecureNet Partners<br>
+            <span class="muted sm">SaaS Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">42.0</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00121</span> Enterprise Ltd<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">41.4</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00344</span> Global Inc<br>
+            <span class="muted sm">SaaS Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">38.6</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00329</span> CloudSync Services<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#e0405a">CRITICAL</span></td>
+        <td class="num">38.6</td>
+        <td>Vendor is currently under security investigation</td>
+        <td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00176</span> CloudSync Corp<br>
+            <span class="muted sm">SaaS Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">68.0</td>
+        <td>Vendor risk score 82/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00269</span> Digital Partners<br>
+            <span class="muted sm">Cloud Provider · All Systems</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">67.2</td>
+        <td>Vendor risk score 90/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00057</span> Analytics Pro Services<br>
+            <span class="muted sm">Contractor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">65.2</td>
+        <td>Vendor risk score 95/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00258</span> Analytics Pro Partners<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">64.1</td>
+        <td>Vendor risk score 92/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00237</span> Analytics Pro Innovations<br>
+            <span class="muted sm">SaaS Provider · All Systems</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">62.2</td>
+        <td>Vendor risk score 90/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00058</span> DataVault Technologies<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">62.1</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00184</span> Digital Innovations<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">62.0</td>
+        <td>Vendor risk score 90/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00231</span> Digital Innovations<br>
+            <span class="muted sm">Data Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">61.2</td>
+        <td>Vendor risk score 89/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00027</span> Analytics Pro Group<br>
+            <span class="muted sm">Contractor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">60.6</td>
+        <td>Vendor risk score 99/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00019</span> CloudSync Technologies<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">60.6</td>
+        <td>Vendor risk score 99/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00119</span> CloudSync Innovations<br>
+            <span class="muted sm">Cloud Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">60.5</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00214</span> Analytics Pro Corp<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">60.4</td>
+        <td>Vendor risk score 86/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00245</span> CloudSync Services<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">60.0</td>
+        <td>Vendor risk score 85/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00177</span> Enterprise Corp<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">59.2</td>
+        <td>Vendor risk score 83/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00088</span> Enterprise Technologies<br>
+            <span class="muted sm">Security Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">58.6</td>
+        <td>Vendor risk score 90/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00304</span> Smart Partners<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">58.6</td>
+        <td>Vendor risk score 94/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00356</span> TechFlow Technologies<br>
+            <span class="muted sm">Consulting · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">58.4</td>
+        <td>Vendor risk score 99/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00040</span> TechFlow Inc<br>
+            <span class="muted sm">Security Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">58.0</td>
+        <td>Vendor risk score 82/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00140</span> Future Partners<br>
+            <span class="muted sm">Consulting · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">58.0</td>
+        <td>Vendor risk score 82/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00003</span> SecureNet Innovations<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">57.8</td>
+        <td>Vendor risk score 92/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00093</span> Enterprise Ltd<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">57.4</td>
+        <td>Vendor risk score 91/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00061</span> SecureNet Solutions<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">56.9</td>
+        <td>Certification(s) expired: SOC2</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00054</span> Global Systems<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">56.7</td>
+        <td>Certification(s) expired: ISO27001</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00347</span> Global Systems<br>
+            <span class="muted sm">Hardware Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">56.2</td>
+        <td>Vendor risk score 92/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00142</span> SecureNet Corp<br>
+            <span class="muted sm">Consulting · All Systems</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">55.6</td>
+        <td>Vendor risk score 89/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00187</span> Smart Services<br>
+            <span class="muted sm">SaaS Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">55.6</td>
+        <td>Certification(s) expired: GDPR, SOC2</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00155</span> Digital Corp<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">55.4</td>
+        <td>Vendor risk score 86/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00205</span> Analytics Pro Ltd<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">55.2</td>
+        <td>Vendor risk score 98/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00180</span> TechFlow Technologies<br>
+            <span class="muted sm">Contractor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">55.2</td>
+        <td>Certification(s) expired: PCI-DSS</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00165</span> Future Services<br>
+            <span class="muted sm">Contractor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">55.1</td>
+        <td>Vendor risk score 91/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00390</span> DataVault Group<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.6</td>
+        <td>Vendor risk score 84/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00196</span> CloudSync Solutions<br>
+            <span class="muted sm">SaaS Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.6</td>
+        <td>Vendor risk score 85/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00080</span> CloudSync Group<br>
+            <span class="muted sm">SaaS Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.4</td>
+        <td>Vendor risk score 95/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00219</span> Future Innovations<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.4</td>
+        <td>Vendor risk score 96/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00256</span> Future Solutions<br>
+            <span class="muted sm">Contractor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.4</td>
+        <td>Vendor risk score 96/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00309</span> CloudSync Inc<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.2</td>
+        <td>Vendor risk score 83/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00101</span> CloudSync Services<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.2</td>
+        <td>Vendor risk score 83/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00143</span> Enterprise Partners<br>
+            <span class="muted sm">Consulting · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.0</td>
+        <td>Certification(s) expired: PCI-DSS, ISO27001, SOC2</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00130</span> Future Innovations<br>
+            <span class="muted sm">Cloud Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">54.0</td>
+        <td>Vendor risk score 94/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00252</span> Enterprise Systems<br>
+            <span class="muted sm">Contractor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">53.8</td>
+        <td>Vendor risk score 86/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00340</span> Digital Innovations<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">53.4</td>
+        <td>Vendor risk score 81/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00021</span> CloudSync Systems<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">53.4</td>
+        <td>Vendor risk score 81/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00392</span> Digital Innovations<br>
+            <span class="muted sm">SaaS Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">53.2</td>
+        <td>Vendor risk score 93/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00192</span> Digital Systems<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">53.1</td>
+        <td>Vendor risk score 86/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00378</span> Global Corp<br>
+            <span class="muted sm">Cloud Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">52.8</td>
+        <td>Vendor risk score 92/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00222</span> Digital Group<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">52.0</td>
+        <td>Certification(s) expired: FedRAMP</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00280</span> Global Inc<br>
+            <span class="muted sm">Hardware Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">51.9</td>
+        <td>Vendor risk score 98/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00328</span> CloudSync Group<br>
+            <span class="muted sm">MSP · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">51.6</td>
+        <td>Vendor risk score 88/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00236</span> Smart Innovations<br>
+            <span class="muted sm">Cloud Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">51.6</td>
+        <td>Vendor risk score 88/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00322</span> SecureNet Innovations<br>
+            <span class="muted sm">Cloud Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">51.0</td>
+        <td>Vendor risk score 99/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00194</span> Future Ltd<br>
+            <span class="muted sm">Security Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">51.0</td>
+        <td>Vendor risk score 99/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00334</span> Enterprise Group<br>
+            <span class="muted sm">Hardware Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">50.8</td>
+        <td>Vendor risk score 91/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00337</span> DataVault Inc<br>
+            <span class="muted sm">Hardware Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">50.6</td>
+        <td>Vendor risk score 98/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00220</span> SecureNet Ltd<br>
+            <span class="muted sm">Cloud Provider · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">50.5</td>
+        <td>Vendor risk score 98/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00094</span> SecureNet Group<br>
+            <span class="muted sm">MSP · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">50.2</td>
+        <td>Vendor risk score 97/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00298</span> Smart Technologies<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">50.2</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00126</span> SecureNet Corp<br>
+            <span class="muted sm">Security Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">50.1</td>
+        <td>Vendor risk score 97/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00251</span> CloudSync Ltd<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">49.8</td>
+        <td>Certification(s) expired: FedRAMP</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00215</span> Smart Technologies<br>
+            <span class="muted sm">Hardware Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">49.8</td>
+        <td>Vendor risk score 96/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00102</span> Digital Systems<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">49.4</td>
+        <td>Certification(s) expired: PCI-DSS</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00015</span> DataVault Solutions<br>
+            <span class="muted sm">SaaS Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">49.2</td>
+        <td>Certification(s) expired: SOC2, ISO27001</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00282</span> Smart Group<br>
+            <span class="muted sm">MSP · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">49.2</td>
+        <td>Vendor risk score 95/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00274</span> SecureNet Corp<br>
+            <span class="muted sm">Consulting · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">48.2</td>
+        <td>Vendor risk score 89/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00306</span> Analytics Pro Solutions<br>
+            <span class="muted sm">Software Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">48.0</td>
+        <td>Vendor risk score 84/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00069</span> Future Services<br>
+            <span class="muted sm">Software Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">47.5</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00035</span> Global Corp<br>
+            <span class="muted sm">Consulting · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">47.0</td>
+        <td>Vendor risk score 89/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00294</span> Enterprise Ltd<br>
+            <span class="muted sm">Hardware Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">47.0</td>
+        <td>Vendor risk score 89/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00326</span> TechFlow Ltd<br>
+            <span class="muted sm">MSP · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">46.9</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00397</span> Smart Systems<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">46.6</td>
+        <td>Certification(s) expired: PCI-DSS</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00319</span> SecureNet Group<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">46.5</td>
+        <td>Certification(s) expired: PCI-DSS</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00112</span> DataVault Inc<br>
+            <span class="muted sm">Data Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">46.2</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00092</span> CloudSync Innovations<br>
+            <span class="muted sm">MSP · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">46.2</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00263</span> Global Solutions<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">46.1</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00172</span> DataVault Corp<br>
+            <span class="muted sm">SaaS Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">45.8</td>
+        <td>Vendor risk score 86/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00041</span> Smart Group<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">45.4</td>
+        <td>Certification(s) expired: ISO27001</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00367</span> TechFlow Solutions<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">45.2</td>
+        <td>Certification(s) expired: GDPR, HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00149</span> TechFlow Ltd<br>
+            <span class="muted sm">Security Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">45.0</td>
+        <td>Vendor risk score 84/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00183</span> Global Innovations<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">45.0</td>
+        <td>Certification(s) expired: FedRAMP</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00185</span> SecureNet Partners<br>
+            <span class="muted sm">Hardware Vendor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">44.8</td>
+        <td>Vendor risk score 96/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00089</span> Smart Corp<br>
+            <span class="muted sm">Cloud Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">44.4</td>
+        <td>Vendor risk score 95/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00131</span> Global Services<br>
+            <span class="muted sm">SaaS Provider · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">43.8</td>
+        <td>Vendor risk score 97/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00139</span> Future Ltd<br>
+            <span class="muted sm">Data Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">43.2</td>
+        <td>Vendor risk score 92/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00150</span> SecureNet Services<br>
+            <span class="muted sm">Consulting · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">43.2</td>
+        <td>Vendor risk score 92/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00242</span> Global Group<br>
+            <span class="muted sm">Consulting · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">43.0</td>
+        <td>Vendor risk score 95/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00277</span> TechFlow Inc<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">43.0</td>
+        <td>Certification(s) expired: GDPR</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00342</span> TechFlow Inc<br>
+            <span class="muted sm">Cloud Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">42.8</td>
+        <td>Vendor risk score 91/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00087</span> Global Services<br>
+            <span class="muted sm">Security Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">41.2</td>
+        <td>Certification(s) expired: HIPAA, SOC2</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00314</span> Smart Technologies<br>
+            <span class="muted sm">Contractor · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">41.2</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00243</span> DataVault Partners<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">40.6</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00090</span> Digital Solutions<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">40.6</td>
+        <td>Certification(s) expired: SOC2</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00229</span> Analytics Pro Partners<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.9</td>
+        <td>Vendor risk score 84/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00133</span> Analytics Pro Services<br>
+            <span class="muted sm">MSP · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.9</td>
+        <td>Vendor risk score 84/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00055</span> Enterprise Technologies<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.8</td>
+        <td>Certification(s) expired: GDPR</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00345</span> TechFlow Solutions<br>
+            <span class="muted sm">Data Provider · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.6</td>
+        <td>Vendor risk score 99/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00123</span> DataVault Services<br>
+            <span class="muted sm">Data Provider · Internal Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.6</td>
+        <td>Vendor risk score 83/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00059</span> Global Ltd<br>
+            <span class="muted sm">Software Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.6</td>
+        <td>Certification(s) expired: ISO27001, FedRAMP</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00066</span> SecureNet Innovations<br>
+            <span class="muted sm">Data Provider · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.6</td>
+        <td>Vendor risk score 99/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00225</span> CloudSync Ltd<br>
+            <span class="muted sm">Consulting · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.4</td>
+        <td>Vendor risk score 86/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00171</span> SecureNet Technologies<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.4</td>
+        <td>Certification(s) expired: SOC2</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00099</span> TechFlow Technologies<br>
+            <span class="muted sm">Data Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">39.0</td>
+        <td>Certification(s) expired: FedRAMP</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00018</span> TechFlow Inc<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">38.6</td>
+        <td>Vendor risk score 81/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00146</span> Future Ltd<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">38.4</td>
+        <td>Certification(s) expired: FedRAMP, SOC2</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00346</span> TechFlow Services<br>
+            <span class="muted sm">Data Provider · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">38.0</td>
+        <td>Vendor risk score 95/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00050</span> Smart Group<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">37.6</td>
+        <td>Vendor risk score 94/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00086</span> Analytics Pro Partners<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">37.2</td>
+        <td>Certification(s) expired: HIPAA, GDPR</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00020</span> Analytics Pro Systems<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">36.0</td>
+        <td>Vendor risk score 90/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00206</span> SecureNet Solutions<br>
+            <span class="muted sm">Cloud Provider · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">35.6</td>
+        <td>Certification(s) expired: FedRAMP</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00117</span> TechFlow Services<br>
+            <span class="muted sm">Security Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">35.4</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00007</span> Digital Partners<br>
+            <span class="muted sm">Hardware Vendor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">35.2</td>
+        <td>Vendor risk score 88/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00179</span> CloudSync Ltd<br>
+            <span class="muted sm">Contractor · Public Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">34.8</td>
+        <td>Vendor risk score 87/100 exceeds acceptable threshold (80)</td>
+        <td>Schedule priority re-assessment; require remediation plan before renewal.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00255</span> Global Innovations<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">34.5</td>
+        <td>Certification(s) expired: ISO27001</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00154</span> Global Services<br>
+            <span class="muted sm">Consulting · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">34.5</td>
+        <td>Certification(s) expired: GDPR</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00043</span> DataVault Systems<br>
+            <span class="muted sm">MSP · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">33.0</td>
+        <td>Certification(s) expired: GDPR</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00366</span> TechFlow Inc<br>
+            <span class="muted sm">Contractor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">32.2</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00037</span> Future Corp<br>
+            <span class="muted sm">Security Vendor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">31.6</td>
+        <td>Certification(s) expired: PCI-DSS, HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00250</span> Global Partners<br>
+            <span class="muted sm">Consulting · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">30.6</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00030</span> Analytics Pro Partners<br>
+            <span class="muted sm">MSP · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">30.4</td>
+        <td>Certification(s) expired: GDPR</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00266</span> Smart Services<br>
+            <span class="muted sm">Data Provider · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">29.0</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00129</span> Digital Ltd<br>
+            <span class="muted sm">Contractor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">29.0</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00293</span> Smart Services<br>
+            <span class="muted sm">Contractor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">28.6</td>
+        <td>Certification(s) expired: PCI-DSS</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00395</span> CloudSync Innovations<br>
+            <span class="muted sm">Hardware Vendor · Customer PII</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">28.2</td>
+        <td>Certification(s) expired: HIPAA</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00122</span> Smart Partners<br>
+            <span class="muted sm">Contractor · Financial Data</span></td>
+        <td><span class="pill" style="background:#f59440">HIGH</span></td>
+        <td class="num">26.2</td>
+        <td>Certification(s) expired: PCI-DSS</td>
+        <td>Request current certification(s); set conditional renewal with deadline.</td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+  <h2>3. Expiring certifications &amp; contracts</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Vendor</th><th>Type</th><th>Detail</th><th>Severity</th><th>Due (days)</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><span class="vid">VND00002</span> Global Ltd</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-20 (0d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00233</span> CloudSync Ltd</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-20 (0d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">0</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00127</span> CloudSync Innovations</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-04-22 (2d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">2</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00050</span> Smart Group</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-04-22 (2d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">2</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00343</span> Smart Innovations</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-22 (2d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">2</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00137</span> SecureNet Partners</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-04-22 (2d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">2</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00219</span> Future Innovations</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-23 (3d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">3</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00276</span> DataVault Ltd</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-04-23 (3d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">3</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00239</span> TechFlow Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-04-23 (3d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">3</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00364</span> CloudSync Ltd</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-04-23 (3d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">3</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00180</span> TechFlow Technologies</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-24 (4d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">4</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00262</span> CloudSync Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-04-24 (4d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">4</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00237</span> Analytics Pro Innovations</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-04-25 (5d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">5</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00205</span> Analytics Pro Ltd</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-04-25 (5d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">5</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00074</span> CloudSync Solutions</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-25 (5d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">5</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00300</span> Digital Group</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-26 (6d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">6</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00342</span> TechFlow Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-04-27 (7d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">7</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00152</span> CloudSync Solutions</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-27 (7d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">7</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00251</span> CloudSync Ltd</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-04-28 (8d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">8</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00103</span> TechFlow Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-04-29 (9d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">9</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00068</span> Enterprise Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-04-29 (9d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">9</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00024</span> Analytics Pro Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-01 (11d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">11</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00368</span> TechFlow Services</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-01 (11d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">11</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00128</span> Future Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-01 (11d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">11</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00376</span> CloudSync Technologies</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-02 (12d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">12</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00106</span> DataVault Ltd</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-03 (13d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">13</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00250</span> Global Partners</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-03 (13d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">13</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00075</span> TechFlow Solutions</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-03 (13d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">13</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00315</span> Smart Systems</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-03 (13d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">13</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00244</span> Global Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-04 (14d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">14</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00257</span> SecureNet Ltd</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-05 (15d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">15</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00286</span> CloudSync Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-05-06 (16d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">16</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00225</span> CloudSync Ltd</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-05-06 (16d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">16</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00025</span> Smart Services</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-05-06 (16d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">16</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00356</span> TechFlow Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-05-07 (17d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">17</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00247</span> SecureNet Technologies</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-07 (17d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">17</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00280</span> Global Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-08 (18d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">18</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00135</span> Global Technologies</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-08 (18d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">18</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00308</span> TechFlow Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-05-09 (19d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">19</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00106</span> DataVault Ltd</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-10 (20d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">20</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00058</span> DataVault Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-05-10 (20d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">20</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00319</span> SecureNet Group</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-10 (20d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">20</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00054</span> Global Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-05-11 (21d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">21</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00148</span> Future Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-11 (21d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">21</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00328</span> CloudSync Group</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-12 (22d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">22</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00160</span> Enterprise Corp</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-12 (22d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">22</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00381</span> Digital Services</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-12 (22d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">22</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00166</span> CloudSync Partners</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-13 (23d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">23</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00224</span> Smart Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-13 (23d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">23</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00022</span> Analytics Pro Services</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-05-13 (23d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">23</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00270</span> Global Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-15 (25d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">25</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00160</span> Enterprise Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-05-15 (25d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">25</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00329</span> CloudSync Services</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-16 (26d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">26</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00117</span> TechFlow Services</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-05-16 (26d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">26</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00224</span> Smart Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-16 (26d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">26</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00151</span> Global Partners</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-16 (26d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">26</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00379</span> TechFlow Services</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-16 (26d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">26</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00062</span> DataVault Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-17 (27d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">27</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00018</span> TechFlow Inc</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-18 (28d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">28</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00167</span> DataVault Partners</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-18 (28d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">28</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00003</span> SecureNet Innovations</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-05-19 (29d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">29</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00145</span> DataVault Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-19 (29d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">29</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00165</span> Future Services</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-20 (30d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">30</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00099</span> TechFlow Technologies</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-20 (30d)</td>
+        <td><span class="pill sm" style="background:#f59440">HIGH</span></td>
+        <td class="num">30</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00309</span> CloudSync Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-21 (31d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">31</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00280</span> Global Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-21 (31d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">31</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00348</span> Analytics Pro Group</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-21 (31d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">31</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00328</span> CloudSync Group</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-22 (32d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">32</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00349</span> TechFlow Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-05-23 (33d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">33</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00270</span> Global Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-05-23 (33d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">33</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00140</span> Future Partners</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-28 (38d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">38</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00248</span> Future Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-29 (39d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">39</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00256</span> Future Solutions</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-05-29 (39d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">39</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00346</span> TechFlow Services</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-29 (39d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">39</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00091</span> Global Services</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-05-29 (39d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">39</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00363</span> TechFlow Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-05-30 (40d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">40</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00004</span> SecureNet Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-05-30 (40d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">40</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00298</span> Smart Technologies</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-05-31 (41d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">41</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00265</span> Smart Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-05-31 (41d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">41</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00171</span> SecureNet Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-06-01 (42d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">42</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00278</span> SecureNet Services</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-06-01 (42d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">42</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00025</span> Smart Services</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-06-01 (42d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">42</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00298</span> Smart Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-06-02 (43d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">43</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00321</span> Enterprise Solutions</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-06-03 (44d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">44</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00331</span> Analytics Pro Group</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-06-03 (44d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">44</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00079</span> TechFlow Ltd</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-06-04 (45d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">45</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00113</span> Future Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-06-05 (46d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">46</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00230</span> DataVault Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-06-05 (46d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">46</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00151</span> Global Partners</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-06-05 (46d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">46</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00037</span> Future Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-06-06 (47d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">47</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00320</span> Global Solutions</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-06-07 (48d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">48</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00042</span> Enterprise Systems</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-06-07 (48d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">48</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00389</span> CloudSync Innovations</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-06-08 (49d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">49</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00070</span> TechFlow Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-06-08 (49d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">49</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00114</span> Global Ltd</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-06-08 (49d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">49</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00215</span> Smart Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-06-10 (51d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">51</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00314</span> Smart Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-06-10 (51d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">51</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00283</span> Analytics Pro Corp</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-06-11 (52d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">52</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00350</span> SecureNet Services</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-06-12 (53d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">53</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00247</span> SecureNet Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-06-12 (53d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">53</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00371</span> TechFlow Group</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-06-13 (54d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">54</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00303</span> Global Partners</td>
+        <td>CERT EXPIRING</td>
+        <td>GDPR certification expires 2026-06-14 (55d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">55</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00145</span> DataVault Systems</td>
+        <td>CERT EXPIRING</td>
+        <td>HIPAA certification expires 2026-06-14 (55d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">55</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00275</span> DataVault Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>ISO27001 certification expires 2026-06-14 (55d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">55</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00185</span> SecureNet Partners</td>
+        <td>CERT EXPIRING</td>
+        <td>PCI-DSS certification expires 2026-06-15 (56d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">56</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00199</span> SecureNet Innovations</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-06-15 (56d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">56</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00330</span> Digital Innovations</td>
+        <td>CONTRACT EXPIRING</td>
+        <td>Contract ends 2026-06-15 (56d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">56</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00362</span> TechFlow Services</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-06-16 (57d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">57</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00010</span> DataVault Group</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-06-17 (58d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">58</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00212</span> Analytics Pro Inc</td>
+        <td>CERT EXPIRING</td>
+        <td>FedRAMP certification expires 2026-06-17 (58d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">58</td>
+      </tr>
+    
+      <tr>
+        <td><span class="vid">VND00314</span> Smart Technologies</td>
+        <td>CERT EXPIRING</td>
+        <td>SOC2 certification expires 2026-06-19 (60d)</td>
+        <td><span class="pill sm" style="background:#f5c542">MEDIUM</span></td>
+        <td class="num">60</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+
+  <h2>4. Methodology appendix</h2>
+  <h3>4.1 Detection ruleset</h3>
+  <pre class="method">Detection ruleset (evaluated top-to-bottom; first match wins):
+ 1. breach == Under_Investigation                         -&gt; VENDOR_UNDER_INVESTIGATION (CRITICAL)
+ 2. breach == Recent_Breach_12mo AND access in HIGH_ACCESS -&gt; BREACHED_VENDOR_HIGH_ACCESS (CRITICAL)
+ 3. risk_score &gt; 80                                        -&gt; HIGH_RISK_SCORE (HIGH)
+ 4. breach == Recent_Breach_12mo (lower-scope access)      -&gt; RECENTLY_BREACHED_VENDOR (MEDIUM)
+ 5. expired certifications present                         -&gt; EXPIRED_CERTIFICATION
+                                                              (HIGH if access in {Customer_PII, Financial_Data} else MEDIUM)
+ 6. contract expired AND access != Public_Data            -&gt; CONTRACT_EXPIRED_ACTIVE_ACCESS (MEDIUM)
+ 7. 65 &lt;= risk_score &lt;= 80                                 -&gt; ELEVATED_RISK_VENDOR (LOW)
+ 8. otherwise                                              -&gt; LOW_RISK_VENDOR (NONE)
+
+HIGH_ACCESS      = {Customer_PII, Financial_Data, All_Systems}
+CERT_SENSITIVE   = {Customer_PII, Financial_Data}   (All_Systems intentionally excluded)
+All date comparisons are made against AS_OF = 2026-04-20 (not today&#39;s date).</pre>
+
+  <h3>4.2 Composite score weights</h3>
+  <table class="grid narrow">
+    <thead><tr><th>Component</th><th>Weight</th></tr></thead>
+    <tbody>
+    
+      <tr><td>provided</td><td class="num">0.40</td></tr>
+    
+      <tr><td>breach</td><td class="num">0.25</td></tr>
+    
+      <tr><td>access</td><td class="num">0.20</td></tr>
+    
+      <tr><td>cert</td><td class="num">0.10</td></tr>
+    
+      <tr><td>contract</td><td class="num">0.05</td></tr>
+    
+    </tbody>
+  </table>
+  <p class="muted sm">Breach points: {&#39;No_Known_Breach&#39;: 0, &#39;Historical_Breach&#39;: 10, &#39;Recent_Breach_12mo&#39;: 30, &#39;Under_Investigation&#39;: 40}. Access points: {&#39;Public_Data&#39;: 0, &#39;Internal_Data&#39;: 8, &#39;Financial_Data&#39;: 18, &#39;Customer_PII&#39;: 20, &#39;All_Systems&#39;: 25}.
+     Cert penalty 12/cert (cap 24).
+     Contract penalty 15 when contract expired with non-public access.
+     Each component is normalised to 0–100, weighted, summed, and capped at 100.</p>
+
+  <h3>4.3 Remediation playbook</h3>
+  <table class="grid">
+    <thead><tr><th>Anomaly type</th><th>Recommended action</th></tr></thead>
+    <tbody>
+    
+      <tr><td><code>VENDOR_UNDER_INVESTIGATION</code></td><td>Suspend or restrict access pending investigation outcome; require status update from vendor.</td></tr>
+    
+      <tr><td><code>BREACHED_VENDOR_HIGH_ACCESS</code></td><td>Initiate breach-response protocol; review data exposure; consider access revocation.</td></tr>
+    
+      <tr><td><code>HIGH_RISK_SCORE</code></td><td>Schedule priority re-assessment; require remediation plan before renewal.</td></tr>
+    
+      <tr><td><code>RECENTLY_BREACHED_VENDOR</code></td><td>Request breach post-mortem; verify remediation; increase monitoring.</td></tr>
+    
+      <tr><td><code>EXPIRED_CERTIFICATION</code></td><td>Request current certification(s); set conditional renewal with deadline.</td></tr>
+    
+      <tr><td><code>CONTRACT_EXPIRED_ACTIVE_ACCESS</code></td><td>Verify whether access is still required; revoke orphaned access; renew or offboard.</td></tr>
+    
+      <tr><td><code>ELEVATED_RISK_VENDOR</code></td><td>Add to enhanced monitoring; schedule next-cycle review.</td></tr>
+    
+      <tr><td><code>LOW_RISK_VENDOR</code></td><td>No action required; standard annual review cycle.</td></tr>
+    
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# PB-6 Vendor Risk Management
+# Core dashboard + report. Detection/scoring/validation use only the stdlib.
+Flask>=3.0
+Jinja2>=3.1
+# Plotly is loaded in-browser from CDN (no server-side dependency needed).
+# Optional: PDF export. On Windows this needs GTK; the report falls back to
+# printable HTML automatically if weasyprint cannot be imported.
+# weasyprint>=60
+# Optional: §11 LLM narratives.
+# anthropic>=0.40
